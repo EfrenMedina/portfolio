@@ -1,7 +1,7 @@
 # Portfolio
 
 Personal portfolio built with **Next.js**, **React**, **Tailwind CSS**, and TypeScript.
-Light/dark theme, fully responsive.
+A single-column, minimal page. Light and dark follow the system setting.
 
 ## Development
 
@@ -13,7 +13,7 @@ npm run dev      # http://localhost:3000
 ## Editing content
 
 All site content lives in [`lib/data.ts`](lib/data.ts) — edit that one file to update
-your bio, skills, education, experience, and projects.
+your bio, education, experience, projects, skills, and links.
 
 ## Build
 
