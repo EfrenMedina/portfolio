@@ -3,7 +3,7 @@ import { profile } from "@/lib/data";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${profile.name} — ${profile.title}`;
+export const alt = `${profile.name} – ${profile.title}`;
 
 // Social share image (used for OpenGraph + Twitter cards).
 export default function OpengraphImage() {
@@ -17,18 +17,15 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#0a0a0a",
-          color: "#fafafa",
+          background: "#1b1a19",
+          color: "#f4f1eb",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 30, color: "#818cf8" }}>
-          {profile.location}
-        </div>
-        <div style={{ display: "flex", fontSize: 84, fontWeight: 700, marginTop: 12 }}>
+        <div style={{ display: "flex", fontSize: 84, fontWeight: 700 }}>
           {profile.name}
         </div>
-        <div style={{ display: "flex", fontSize: 40, color: "#a1a1aa", marginTop: 8 }}>
+        <div style={{ display: "flex", fontSize: 40, color: "#aaa59e", marginTop: 8 }}>
           {profile.title}
         </div>
       </div>

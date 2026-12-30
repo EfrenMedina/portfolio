@@ -1,20 +1,16 @@
-import type { ReactNode } from "react";
-
 export function Section({
-  id,
   title,
   children,
 }: {
-  id: string;
   title: string;
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24">
-      <h2 className="text-xl font-semibold tracking-tight text-foreground">
+    <section className="mt-12 sm:mt-14">
+      <h2 className="mb-3.5 text-[23px] leading-[1.4] font-semibold tracking-[-0.015em] text-strong">
         {title}
       </h2>
-      <div className="mt-6">{children}</div>
+      {children}
     </section>
   );
 }

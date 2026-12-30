@@ -1,38 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
-import { profile } from "@/lib/data";
+import { profile, siteUrl } from "@/lib/data";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  axes: ["opsz"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const siteUrl = "https://efrenmedina.vercel.app";
+const title = `${profile.name} – ${profile.title}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${profile.name} — ${profile.title}`,
-  description: profile.bio,
+  title,
+  description: profile.summary,
   openGraph: {
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.bio,
+    title,
+    description: profile.summary,
     url: siteUrl,
     siteName: profile.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.bio,
+    title,
+    description: profile.summary,
   },
 };
 
@@ -42,23 +35,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Nav />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </ThemeProvider>
-      </body>
+    <html lang="en" className={`${newsreader.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

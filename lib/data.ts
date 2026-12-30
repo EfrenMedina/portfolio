@@ -4,106 +4,128 @@
  * ─────────────────────────────────────────────────────────────
  */
 
+export type Entry = {
+  title: string;
+  /** Links the title when set. */
+  href?: string;
+  /** Short label on the right, such as a date. */
+  meta?: string;
+  description: string;
+  tech?: string[];
+};
+
+export const siteUrl = "https://efrenmedina.vercel.app";
+
 export const profile = {
   name: "Efren Medina Arias",
   title: "Software Engineer",
-  bio: "Computer Science student at the University of Toronto who loves architecting software that solves meaningful problems and makes an impact.",
-  email: "efren.medinaarias@mail.utoronto.ca",
-  location: "Toronto, Ontario",
-  photo: "/profile.webp",
-  socials: {
-    github: "https://github.com/EfrenMedina",
-    linkedin: "https://linkedin.com/in/efrenmedinaa",
-  },
+  /** Used by search engines and link previews. */
+  summary:
+    "Software engineer and Computer Science student at the University of Toronto, working with Python, Java, TypeScript, React and FastAPI.",
+  bio: [
+    "I’m a software engineer and Computer Science student at the University of Toronto. I like designing software that solves problems people actually feel.",
+    "Lately I’ve been building tools that connect AI to everyday work. I’m looking for a 2027 software engineering internship.",
+  ],
 };
 
-/** Grouped skill pills (like the template's "Core Skills"). */
-export const skills: { category: string; items: string[] }[] = [
+export const education: Entry[] = [
   {
-    category: "Languages",
-    items: ["Python", "TypeScript", "JavaScript", "HTML", "CSS", "PostgreSQL", "R"],
-  },
-  { category: "Frameworks", items: ["React", "Next.js", "FastAPI", "Tailwind"] },
-  { category: "Tools", items: ["Git", "Docker", "Azure", "CI/CD", "VS Code"] },
-];
-
-export const education: {
-  school: string;
-  credential: string;
-  date: string;
-  description: string;
-}[] = [
-  {
-    school: "University of Toronto",
-    credential: "B.S. in Computer Science",
-    date: "2025 – 2029",
-    description: "GPA: 4.00 / 4.00",
+    title: "University of Toronto",
+    meta: "Expected Apr 2029",
+    // \u00a0 is a non-breaking space, so the GPA stays on one line.
+    description:
+      "Honours Bachelor of Science, Computer Science (Co-op). GPA\u00a04.00\u00a0/\u00a04.00, Dean’s List.",
   },
 ];
 
-export const experience: {
-  role: string;
-  company: string;
-  date: string;
-  description: string | string[];
-}[] = [
+export const experience: Entry[] = [
   {
-    role: "Software Engineering Intern",
-    company: "Invictus Accounting Group — Vancouver, BC",
-    date: "May 2026 – Aug 2026",
-    description: [
-      "Engineered a Microsoft Word plugin end-to-end in Next.js, Tailwind, and Office.js with a Next.js BFF over a FastAPI backend, containerized with Docker and deployed on Azure to serve 50+ accountants.",
-      "Built REST APIs in Python/FastAPI and authored PostgreSQL queries and schema migrations across a multi-service Azure platform.",
-      "Turned financial-reporting and Transformer-based document pipelines into production features alongside domain experts and ML engineers.",
-      "Contributed to code reviews, Agile sprint planning, and daily syncs while writing tests, fixing bugs, and improving CI/CD pipelines.",
+    title: "Software Engineer Intern, Invictus Accounting Group",
+    meta: "May 2026 – Aug 2026",
+    description:
+      "Automated financial review for 30+ accountants with software I helped take from idea to production. Shipped an internal admin dashboard and prototyped an MCP server for AI assistants. Added end-to-end tests that cut manual QA from 30 minutes to 3, and made releases a repeatable one-minute step.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "Azure",
+      "Playwright",
+      "MCP",
     ],
   },
   {
-    role: "Recreational Program Instructor",
-    company: "City of Port Alberni, BC",
-    date: "Mar 2025 – Aug 2025",
+    title: "Program Instructor, City of Port Alberni",
+    meta: "Mar 2023 – Aug 2025",
     description:
-      "Led recreational programs, camps, and community events for 500+ participants across diverse age groups, and coordinated youth sports and logistics for large-scale events.",
-  },
-  {
-    role: "Recreational Program Assistant",
-    company: "City of Port Alberni, BC",
-    date: "Sep 2023 – Mar 2025",
-    description:
-      "Supported program delivery, participant engagement, and event setup across community recreation activities.",
+      "Rose from volunteer to instructor in two years, leading programs and community events for 500+ participants and supervising youth activities.",
   },
 ];
 
-export const projects: {
-  tag: string;
-  name: string;
-  description: string;
-  tech: string[];
-  href: string;
-}[] = [
+export const projects: Entry[] = [
   {
-    tag: "AI / Web",
-    name: "AI-Powered Syllabus-to-Calendar Tool",
+    title: "Stock Trading Simulator",
+    href: "https://github.com/EfrenMedina/paper-trading-app",
+    meta: "Team project",
     description:
-      "Parses a university syllabus PDF and automatically extracts every deadline and event into a structured calendar, saving students manual entry. Full stack in React and FastAPI, connecting a pdfplumber pipeline to the Anthropic Claude API.",
-    tech: ["React", "FastAPI", "Python", "Claude API"],
-    href: "https://github.com/EfrenMedina", // TODO: link the specific repo
+      "A desktop app for practising investing with real prices and pretend money, with charts, orders and a full record of every trade.",
+    tech: ["Java", "Swing", "SQLite", "JUnit", "GitHub Actions"],
   },
   {
-    tag: "Tool",
-    name: "UofT Course Navigator",
+    title: "Canvas Student MCP",
+    href: "https://github.com/EfrenMedina/canvas-student-mcp",
     description:
-      "Scraped 5,000+ UofT courses, modelled prerequisite logic as custom tree structures, and built a directed course graph with a Tkinter GUI so students can explore course eligibility.",
-    tech: ["Python", "Tkinter"],
-    href: "https://github.com/EfrenMedina", // TODO: link the specific repo
+      "A read-only server that lets AI assistants look up your Canvas courses, deadlines and files.",
+    tech: ["Python", "Model Context Protocol", "pytest", "GitHub Actions"],
+  },
+  {
+    title: "Syllabus Calendar",
+    href: "https://github.com/EfrenMedina/syllabus-calendar",
+    description:
+      "Turns a syllabus PDF into events you can check, correct and import into any calendar.",
+    tech: ["Next.js", "TypeScript", "Python", "FastAPI", "Claude API", "Docker"],
+  },
+  {
+    title: "UofT Course Navigator",
+    href: "https://github.com/EfrenMedina/uoft-course-planner",
+    meta: "Team project",
+    description:
+      "Maps prerequisites for over 5,300 courses and shows which to take next to reach the one you want.",
+    tech: ["Python", "Tkinter", "Plotly", "BeautifulSoup"],
   },
 ];
 
-/** Anchor sections used by the nav (order matters for scroll links). */
-export const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#education", label: "Education" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
+export const skills: { category: string; items: string[] }[] = [
+  {
+    category: "Languages",
+    items: ["Python", "Java", "TypeScript", "JavaScript", "SQL", "HTML", "CSS"],
+  },
+  {
+    category: "Frameworks",
+    items: ["React", "Next.js", "FastAPI", "Tailwind CSS", "JUnit", "pytest", "Playwright"],
+  },
+  {
+    category: "Tools",
+    items: [
+      "Git",
+      "Docker",
+      "Azure",
+      "PostgreSQL",
+      "SQLite",
+      "GitHub Actions",
+      "CI/CD",
+      "REST APIs",
+    ],
+  },
+  {
+    category: "AI",
+    items: ["Claude API", "Claude Code", "Model Context Protocol (MCP)"],
+  },
+];
+
+export const links: { label: string; href: string }[] = [
+  { label: "GitHub", href: "https://github.com/EfrenMedina" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/efrenmedinaa" },
 ];

@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
-// Generated favicon: white initial on the accent color.
+// Generated favicon: cream initial on warm near-black.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -11,8 +11,8 @@ export default function Icon() {
         style={{
           fontSize: 22,
           fontWeight: 700,
-          background: "#4f46e5",
-          color: "#ffffff",
+          background: "#1b1a19",
+          color: "#f4f1eb",
           width: "100%",
           height: "100%",
           display: "flex",
